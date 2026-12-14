@@ -4,16 +4,6 @@ I'm **Shogo Tsuneto**, a generalist full-stack engineer interested in **modern m
 
 I hold the **AWS Certified DevOps Engineer – Professional** certification, and I've passed Japan's IPA **Network Specialist** and **Database Specialist** exams — backing a breadth that spans application development, networking, databases, and operations.
 
-## 🐙 Heptapedal — an app, and the platform that runs it
-
-A personal knowledge base of prepared answers to frequently-asked questions, built for **job-interview preparation** and **spoken language-test practice** (IELTS, TOEFL, CELPIP). MCP-first: an LLM client searches your prompts and stories by topic or semantic similarity, then uses them to coach, drill, or grade you — the browser UI is a viewer over the same data. Running at **[heptapedal.com](https://heptapedal.com)**.
-
-### [heptapedal-infra](https://github.com/shogotsuneto/heptapedal-infra)
-The infrastructure and delivery behind it. Managed Kubernetes on DigitalOcean, described in OpenTofu (plain Terraform HCL) and delivered by Argo CD app-of-apps GitOps: Gateway API ingress, cert-manager DNS-01 wildcard TLS, Sealed Secrets, managed Postgres with pgvector, and Grafana Cloud telemetry with an external probe. Sized to run for well under $100/month, with every trade-off written down as an ADR rather than implied.
-
-### heptapedal *(private)*
-The application itself, in Rust. One `axum` process serves both surfaces — an MCP server and a Leptos full-stack web UI — layered over a shared core and split across workspace crates so a surface can be pulled out later along a seam that already exists. Postgres + pgvector holds per-entity embeddings for similarity search; Supabase backs web login, and personal access tokens authenticate MCP clients.
-
 ## 🤖 AI-Assisted Development Workflows
 
 Two monorepos that try out different ways of working with coding agents side by side: each gathers otherwise unrelated projects under one dependency policy, and pairs a build system with a spec-driven agent workflow.
@@ -23,6 +13,24 @@ Two monorepos that try out different ways of working with coding agents side by 
 
 ### monorepo-private *(private)*
 The same idea on a lighter toolchain: **[mise monorepo tasks](https://mise.jdx.dev/)** (with `--affected` checks) over native Cargo, pnpm and uv workspaces, and the **[superpowers](https://github.com/obra/superpowers)** workflow for Claude Code.
+
+## 🧠 Rust MCP Server + Web App on GitOps-Managed Kubernetes
+
+**Heptapedal**, a hosted app live at **[heptapedal.com](https://heptapedal.com)**: an MCP server that lets an LLM client (Claude, etc.) search a personal knowledge base by semantic similarity, plus a web UI over the same data. Use case: prepared answers for job interviews and speaking tests (IELTS, TOEFL, CELPIP).
+
+| Layer | Stack |
+|---|---|
+| Language / runtime | Rust, one `axum` process, Cargo workspace split into crates along future service seams |
+| API surface | MCP server (for LLM clients) |
+| Web | Leptos full-stack (SSR + WebAssembly) |
+| Data | PostgreSQL + `pgvector` (per-entity embeddings for similarity search) |
+| Auth | Supabase Auth for web login; personal access tokens for MCP clients |
+| Infra | DigitalOcean Kubernetes, OpenTofu (Terraform HCL) |
+| Delivery | Argo CD app-of-apps GitOps, Gateway API ingress, cert-manager (DNS-01 wildcard TLS), Sealed Secrets |
+| Observability | Grafana Cloud telemetry, external uptime probe |
+
+- **heptapedal** *(private)* — the application.
+- **[heptapedal-infra](https://github.com/shogotsuneto/heptapedal-infra)** — the platform: cluster, GitOps and observability, sized to run for well under $100/month, with every trade-off recorded as an ADR.
 
 ## 🦀 Rust & WebAssembly
 
