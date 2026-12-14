@@ -14,7 +14,7 @@ Two monorepos that try out different ways of working with coding agents side by 
 ### monorepo-private *(private)*
 The same idea on a lighter toolchain: **[mise monorepo tasks](https://mise.jdx.dev/)** (with `--affected` checks) over native Cargo, pnpm and uv workspaces, and the **[superpowers](https://github.com/obra/superpowers)** workflow for Claude Code.
 
-## 🧠 Rust MCP Server + Web App on GitOps-Managed Kubernetes
+## 🔌 Rust MCP Server + Web App on GitOps-Managed Kubernetes
 
 **Heptapedal**, a hosted app live at **[heptapedal.com](https://heptapedal.com)**: an MCP server that lets an LLM client (Claude, etc.) search a personal knowledge base by semantic similarity, plus a web UI over the same data. Use case: prepared answers for job interviews and speaking tests (IELTS, TOEFL, CELPIP).
 
