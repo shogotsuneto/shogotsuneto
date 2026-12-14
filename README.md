@@ -14,6 +14,16 @@ The infrastructure and delivery behind it. Managed Kubernetes on DigitalOcean, d
 ### heptapedal *(private)*
 The application itself, in Rust. One `axum` process serves both surfaces — an MCP server and a Leptos full-stack web UI — layered over a shared core and split across workspace crates so a surface can be pulled out later along a seam that already exists. Postgres + pgvector holds per-entity embeddings for similarity search; Supabase backs web login, and personal access tokens authenticate MCP clients.
 
+## 🤖 AI-Assisted Development Workflows
+
+Two monorepos that try out different ways of working with coding agents side by side: each gathers otherwise unrelated projects under one dependency policy, and pairs a build system with a spec-driven agent workflow.
+
+### [monorepo-public](https://github.com/shogotsuneto/monorepo-public)
+**[Bazel](https://bazel.build/)** across languages with a repository-wide one-version rule, and spec-driven development with **[Spec Kit](https://github.com/github/spec-kit)** — every change has a spec, plan and tasks under `specs/`. Claude Code and Codex CLI run in isolated devcontainers, one per worktree, behind a network allowlist, and deliver their work through pull requests.
+
+### monorepo-private *(private)*
+The same idea on a lighter toolchain: **[mise monorepo tasks](https://mise.jdx.dev/)** (with `--affected` checks) over native Cargo, pnpm and uv workspaces, and the **[superpowers](https://github.com/obra/superpowers)** workflow for Claude Code.
+
 ## 🦀 Rust & WebAssembly
 
 Exploring modern frontend development with Rust:
